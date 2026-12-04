@@ -18,11 +18,6 @@
     )[ Transcript #ext]
   ]
   #v(tight-line-gap)
-  #italic-title-hanging-row(
-    [Relevant Courses],
-    [Database Systems, Operating System Design, Computer Network Design, Software Systems Engineering, Enterprise Software Platforms],
-  )
-
   #v(0em)
 
   #row(
@@ -31,21 +26,11 @@
   )
   #v(tight-line-gap)
   #row[
-    #text(style: "italic")[Major:] B.S. Cognitive Science, specializing in AI & HCI
+    #text(style: "italic")[Major:] B.S. Cognitive Science (AI & HCI), #text(style: "italic")[Minor:] Computer Science
   ][
     #text(weight: "bold")[GPA: 3.9]
     #link(
       "https://github.com/wyatt-avilla/resume/blob/main/assets/ucsc_official_transcript.pdf",
     )[ Transcript #ext]
   ]
-  #v(tight-line-gap)
-  #text(style: "italic")[Minor:] Computer Science
-  #v(tight-line-gap)
-  #italic-title-hanging-row(
-    [Relevant Courses],
-    [
-      Data Structures & Algorithms, Object Oriented Programming, Parallel Programming,
-      Computer System Design, Artificial Intelligence
-    ],
-  )
 ]
