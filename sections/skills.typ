@@ -3,18 +3,18 @@
 #let skills() = section("Skills")[
   #italic-title-hanging-row(
     [Programming Languages],
-    [Python, Rust, TypeScript, SQL, C, C++, Nix, Shell],
+    [Python, Rust, Go, TypeScript, SQL, C, C++, Nix, Shell],
   )
   #italic-title-hanging-row(
     [Backend & Data],
-    [FastAPI, REST, WebSockets, PostgreSQL, SQLAlchemy, Alembic, Tokio, Redis],
+    [FastAPI, REST, WebSockets, Kafka, MQTT, PostgreSQL, MariaDB, MongoDB, SQLAlchemy, Alembic, Tokio, Redis],
   )
   #italic-title-hanging-row(
     [Cloud & Platform],
-    [Kubernetes, Helm, Kyverno, AWS CDK, Lambda, API Gateway, DynamoDB, SNS, CloudFront, NixOS, Docker],
+    [GCP (Cloud Run), AWS (MSK, CDK, Lambda), Terraform/OpenTofu, Kubernetes, Helm, Kyverno, Neon, NixOS, Docker],
   )
   #italic-title-hanging-row(
     [Tooling & Systems],
-    [GitHub Actions, CI/CD, Linux, systemd, nginx, Prometheus, Concurrency, Networking],
+    [GitHub Actions, CI/CD, Ansible, Linux, systemd, nginx, Prometheus, Concurrency, Networking],
   )
 ]
