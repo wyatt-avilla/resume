@@ -24,17 +24,35 @@
 
 #let work-experience() = section("Work Experience")[
   #job(
+    [Software Engineer Intern],
+    [Aug 2026 - Present],
+    [Heron Power Electronics],
+    (
+      [Core developer of the Manufacturing Execution System (MES) that traces, tests, and orchestrates production of Solid-State Transformers (SSTs), tying together component traceability, quality data, and inventory across PLCs and edge devices on the factory floor],
+      [Brought Kafka to production on AWS MSK: authored the provisioning spec and Terraform, caught a missing IAM permission before rollout, built transactional-outbox publishing of production events with full unit traceability, and wrote an IAM-scoped consumer service],
+      [Brought MQTT online on the factory floor, enabling PLCs to talk to the MES API for the first time via a Go service on factory edge devices, with transport-agnostic endpoints that return identical responses over MQTT and HTTPS],
+      [Rearchitected factory edge-device connections into a dedicated WebSocket gateway, separating them from the web app so it can redeploy and scale independently],
+      [Stood up a new Go demand-planning service with SSO, a read-only database role, Terraform, deployment automation, and an end-to-end test suite; ported a Lambda job to retire three hand-maintained AWS deploy pieces],
+      [Cut a production page load from 10 s to under 1 s by tracing it to missing Postgres planner statistics (31 s to 0.85 s on a 1.1M-row load test); sharded integration tests in CI from 1 hr+ to under 20 min and fixed five root causes of flaky runs],
+      [Diagnosed and fixed production incidents from CloudWatch logs, including rejected end-of-line test results and silent purchase-order data loss],
+      [Extended the team's Claude Code skills and commands for PR artifacts, AWS incident investigation, and production health checks],
+      [Provided hands-on support to operators from the factory floor, explaining MES errors in real time and coordinating fixes across production, engineering, and software teams],
+      [Led design reviews and requirements sessions with controls, quality, and manufacturing engineers, translating factory-floor needs into MES features],
+    ),
+  )
+
+  #job(
     [Member of Technical Staff],
-    [Oct 2025 - Present],
+    [Oct 2025 - Jan 2027],
     [Circuit Breaker Labs],
     (
-      [Built Circuit Breaker Labs' FastAPI evaluation platform for AI safety red-teaming, owning typed REST and WebSocket endpoints for single-turn and multi-turn LLM evaluation workflows],
-      [Designed WebSocket evaluation flows with typed protocol envelopes, protocol-version validation, progress notifications, completion-request routing, and close-code error mapping, with database-backed API key authentication and monthly quota enforcement shared across REST and WebSocket handlers],
-      [Implemented model-provider call tracking across OpenAI, OpenRouter, and WebSocket client providers, recording prompts, token counts, and errors to calculate API expenditure and preserve evaluation provenance],
-      [Designed and migrated PostgreSQL schemas for users, API keys, test cases, generation records, test results, provider-call logs, and quotas using SQLAlchemy async and Alembic],
-      [Packaged and deployed the API with Nix flakes, uv2nix, a NixOS service module, systemd, PostgreSQL, agenix-managed secrets, nginx TLS/WebSocket proxying, and Prometheus/Alertmanager alerting, reducing build size from 17GB to 1GB and build time from 5+ hours to under a minute by removing CUDA dependencies and pinning Nix inputs],
-      [Refactored evaluation and provider functions to errors-as-values for per-test-case failures and diagnosed production request hangs caused by HTTP client timeouts and leaked resources after extended uptime],
-      [Established CI/CD across Python and Nix codebases with GitHub Actions workflows for Ruff, strict Mypy, pytest coverage, and Nix builds],
+      [Built the FastAPI evaluation platform for AI-safety red-teaming, owning typed REST and WebSocket APIs for LLM evaluation workflows],
+      [Designed versioned WebSocket protocols with progress notifications and close-code error mapping, sharing API-key authentication and monthly quotas across REST and WebSocket handlers],
+      [Built the public Rust `cbl` CLI for the platform, with async WebSocket orchestration and cross-platform release automation (see Projects)],
+      [Implemented provider observability across OpenAI, OpenRouter, and client-hosted models (prompts, tokens, errors, costs) and designed the Postgres schemas with async SQLAlchemy, Alembic, schema-drift checks, and ephemeral Neon test branches],
+      [Evolved hosting from NixOS to containerized GCP Cloud Run and Neon after cutting the Nix build from 17GB to 1GB and 5+ hours to under a minute; provisioned it with Terraform/OpenTofu and keyless GitHub Actions auth via OIDC Workload Identity Federation with least-privilege service identities],
+      [Built guarded delivery pipelines (immutable commit-tagged images, pre-deploy Alembic jobs, live smoke tests) and established CI/CD and supply-chain security with Hadolint, zizmor, and scheduled Trivy and dependency audits],
+      [Refactored evaluation to errors-as-values for per-test-case failures and diagnosed production-only hangs from HTTP timeouts and resource leaks],
     ),
   )
 
@@ -44,14 +62,10 @@
     [Principal Financial Group],
     (
       [Extended TypeScript Helm chart-sync automation into a general transformation subsystem that parsed upstream charts, rendered templates, and patched every container definition to drop `CAP_SYS_ADMIN`],
-      [Iteratively deployed transformed charts and triaged live Kyverno admission-controller policy reports, bringing all 51 development Kubernetes resources into compliance],
-      [Authored and reviewed a 6,000+-line downstream pull request demonstrating the maintenance cost of injecting the security patch, then recommended that upstream chart maintainers implement the production fix],
-      [Shipped chart-sync automation that created a Jira ticket for every generated pull request and cross-linked the two records, closing a manual release-tracking gap],
-      [Owned AWS infrastructure for a five-person finalist intern hackathon team, provisioning API Gateway, Lambda, Bedrock, and DynamoDB with CDK for a context-aware prompt-refinement VS Code extension],
-      [Built CI checks for testing, linting, formatting, and infrastructure validation for the completed extension, which was prepared for Visual Studio Marketplace publication],
-      [Deployed CDK-managed SNS alerting for production CloudFront errors at a three-event/5-minute threshold and migrated two CDK applications to the enterprise pipeline while replacing deprecated GitHub Actions steps],
-      [Diagnosed GitHub deployment failures to a repository merge-strategy misconfiguration, corrected it, and validated the fix across two core repositories],
-      [Integrated a session-analytics platform into a Next.js-based internal sandbox to validate customer-site tracking and performed QA on the team's no-code A/B testing platform],
+      [Iteratively deployed transformed charts and triaged live Kyverno reports, bringing all 51 development Kubernetes resources into compliance],
+      [Automated Jira ticket creation and cross-linking for every generated pull request, closing a manual release-tracking gap],
+      [Owned AWS infrastructure (CDK: API Gateway, Lambda, Bedrock, DynamoDB) and CI checks for a five-person finalist intern hackathon team's context-aware prompt-refinement VS Code extension],
+      [Deployed CDK-managed SNS alerting for production CloudFront errors, migrated two CDK apps to the enterprise pipeline, and fixed a repo merge-strategy misconfiguration that was breaking deployments],
     ),
   )
 
@@ -61,8 +75,7 @@
     [Lillup],
     (
       [Prototyped a stateless FastAPI backend integrating LangChain with a self-hosted Llama model, designing approximately 10 tools with typed JSON parsing for multi-turn interaction with structured user-profile data],
-      [Extended Markdown parsing with markdown-it-py and regex to encode tags, progress indicators, and due dates as structured LLM context],
-      [Established backend quality gates with GitHub Actions, pytest, Mypy, and Ruff for a proof-of-concept delivered to company leadership],
+      [Extended Markdown parsing with markdown-it-py and regex, and established GitHub Actions quality gates with pytest, Mypy, and Ruff for a proof-of-concept delivered to company leadership],
     ),
   )
 ]
