@@ -4,7 +4,7 @@
   #project(
     [Circuit Breaker Labs CLI],
     "https://github.com/circuitbreakerlabs/cli",
-    [January 2026 - Present],
+    [January 2026 - January 2027],
     [Public Rust CLI for a FastAPI service with typed WebSocket auth, a Tokio async engine and provider trait, Ratatui UI, 79 tests, and cargo-dist releases for four targets.],
   )
 
