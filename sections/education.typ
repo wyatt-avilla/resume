@@ -6,7 +6,7 @@
 )[
   #row(
     text(size: 8.9pt, weight: "bold")[San José State University],
-    text(style: "italic")[Aug 2025 - May 2027],
+    text(style: "italic")[Aug 2025 - Expected December 2027],
   )
   #v(tight-line-gap)
   #row[
@@ -22,7 +22,7 @@
 
   #row(
     text(size: 8.9pt, weight: "bold")[University of California, Santa Cruz],
-    text(style: "italic")[Sept 2021 - June 2025],
+    text(style: "italic")[September 2021 - June 2025],
   )
   #v(tight-line-gap)
   #row[
