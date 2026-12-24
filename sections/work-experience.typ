@@ -25,7 +25,7 @@
 #let work-experience() = section("Work Experience")[
   #job(
     [Software Engineer Intern],
-    [Aug 2026 - Present],
+    [August 2026 - Present],
     [Heron Power Electronics],
     (
       [Core developer of the Manufacturing Execution System (MES) that traces, tests, and orchestrates production of Solid-State Transformers (SSTs), tying together component traceability, quality data, and inventory across PLCs and edge devices on the factory floor],
@@ -43,7 +43,7 @@
 
   #job(
     [Member of Technical Staff],
-    [Oct 2025 - Jan 2027],
+    [October 2025 - January 2027],
     [Circuit Breaker Labs],
     (
       [Built the FastAPI evaluation platform for AI-safety red-teaming, owning typed REST and WebSocket APIs for LLM evaluation workflows],
@@ -58,7 +58,7 @@
 
   #job(
     [Software Engineer Intern],
-    [May 2026 - Aug 2026],
+    [May 2026 - August 2026],
     [Principal Financial Group],
     (
       [Extended TypeScript Helm chart-sync automation into a general transformation subsystem that parsed upstream charts, rendered templates, and patched every container definition to drop `CAP_SYS_ADMIN`],
@@ -71,7 +71,7 @@
 
   #job(
     [Backend Developer Intern],
-    [Sept 2024 - Dec 2024],
+    [September 2024 - December 2024],
     [Lillup],
     (
       [Prototyped a stateless FastAPI backend integrating LangChain with a self-hosted Llama model, designing approximately 10 tools with typed JSON parsing for multi-turn interaction with structured user-profile data],

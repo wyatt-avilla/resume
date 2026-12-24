@@ -22,7 +22,7 @@
 
   #row(
     text(size: 8.9pt, weight: "bold")[University of California, Santa Cruz],
-    text(style: "italic")[Sept 2021 - June 2025],
+    text(style: "italic")[September 2021 - June 2025],
   )
   #v(tight-line-gap)
   #row[
